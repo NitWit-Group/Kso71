@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!-- saved from url=(0036)https://cozy-fox-c56f8d.netlify.app/ -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NitWit Webhook Spammer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #125705;
+      color: #03ff10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 30px;
+      user-select: none;
+    }
+
+    /* تعديل حجم اللوجو */
+    .Kso7-logo {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #2bff00;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      text-shadow: 0 0 10px #02ff38;
+      margin: 0;
+    }
+
+    .subtext {
+      font-size: 1rem;
+      color: #b6ff99;
+      text-shadow: 0 0 6px #51ff00;
+      user-select: text;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .subtext a {
+      color: #a2ff99;
+      text-decoration: underline;
+      transition: color 0.3s ease;
+    }
+
+    .subtext a:hover {
+      color: #00ff0d;
+    }
+
+    form {
+      background: #41812f;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #a7ff1a;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      background: #0c240279;
+      color: #c9e7b7;
+      box-shadow: inset 0 0 5px #67746b;
+      transition: background-color 0.3s ease;
+      resize: vertical;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus {
+      background: #036600;
+      outline: none;
+      box-shadow: 0 0 8px #33ff44;
+      color: #fff;
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+
+    input[type="number"] {
+      max-width: 100px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      background-color: #35ff1a;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 15px #4fff1a;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    button:hover {
+      background-color: #5ccc00;
+      box-shadow: 0 0 25px #6bff4d;
+    }
+
+    #status {
+      margin-top: 20px;
+      min-height: 60px;
+      background: #143300;
+      padding: 15px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 14px;
+      color: #b1ff99;
+      white-space: pre-wrap;
+      box-shadow: inset 0 0 10px #4fff1a;
+      user-select: text;
+    }
+
+    @media (max-width: 640px) {
+      form {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./NitWit Webhook Spammer 1_filesp_3548vmtd11.png" alt="NitWit Logo" class="Kso7-logo">
+    <h1>NitWit Webhook Spammer</h1>
+    <div class="subtext">
+      <a href="https://discord.gg/nww" target="_blank" rel="noopener noreferrer">discord.gg/nww</a>
+      <span style="color: #6bff4d;">•</span>
+      <span>By Kso7</span>
+    </div>
+  </header>
+
+  <form id="webhookForm" autocomplete="off" spellcheck="false">
+    <label for="webhookUrl">رابط Webhook (Discord):</label>
+    <input type="text" id="webhookUrl" placeholder="https://discord.com/api/webhooks/..." required="">
+
+    <label for="username">اسم المستخدم (اختياري):</label>
+    <input type="text" id="username" placeholder="اسم المستخدم الذي سيظهر" value="NitWit Bot">
+
+    <label for="avatarUrl">رابط صورة الأفاتار (اختياري):</label>
+    <input type="text" id="avatarUrl" placeholder="https://example.com/avatar.png">
+
+    <label for="message">الرسالة:</label>
+    <textarea id="message" placeholder="اكتب رسالتك هنا..." required=""></textarea>
+
+    <label for="count">عدد مرات الإرسال:</label>
+    <input type="number" id="count" value="1" min="1" max="100" required="">
+
+    <button type="submit" id="sendBtn">إرسال الرسالة</button>
+
+    <div id="status"></div>
+  </form>
+
+  <script>
+    const form = document.getElementById('webhookForm');
+    const statusDiv = document.getElementById('status');
+    const sendBtn = document.getElementById('sendBtn');
+
+    async function sendWebhookMessage(webhookUrl, message, username, avatarUrl) {
+      const payload = { content: message };
+      if (username) payload.username = username;
+      if (avatarUrl) payload.avatar_url = avatarUrl;
+
+      try {
+        const response = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        return response.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const webhookUrl = document.getElementById('webhookUrl').value.trim();
+      const username = document.getElementById('username').value.trim();
+      const avatarUrl = document.getElementById('avatarUrl').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const count = parseInt(document.getElementById('count').value);
+
+      statusDiv.textContent = '';
+
+      if (!webhookUrl) {
+        statusDiv.textContent = 'يرجى إدخال رابط Webhook صالح.';
+        return;
+      }
+      if (!message) {
+        statusDiv.textContent = 'يرجى إدخال رسالة لإرسالها.';
+        return;
+      }
+      if (count < 1 || count > 100) {
+        statusDiv.textContent = 'عدد مرات الإرسال يجب أن يكون بين 1 و 100.';
+        return;
+      }
+
+      sendBtn.disabled = true;
+      statusDiv.textContent = 'جاري الإرسال...\n';
+
+      for (let i = 1; i <= count; i++) {
+        const success = await sendWebhookMessage(webhookUrl, message, username, avatarUrl);
+        if (success) {
+          statusDiv.textContent += `تم إرسال الرسالة رقم ${i} بنجاح.\n`;
+        } else {
+          statusDiv.textContent += `فشل في إرسال الرسالة رقم ${i}.\n`;
+        }
+      }
+
+      statusDiv.textContent += 'انتهى الإرسال.';
+      sendBtn.disabled = false;
+    });
+  </script>
+
+
+</body></html>
